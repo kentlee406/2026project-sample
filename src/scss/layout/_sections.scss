@@ -1,0 +1,68 @@
+@use "../abstracts" as *;
+
+.section {
+  padding-block: $space-12;
+
+  @include mobile {
+    padding-block: $space-8;
+  }
+
+  &--cream {
+    background: $color-cream;
+  }
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: $space-4;
+    margin-bottom: $space-6;
+
+    h2 {
+      margin: 0;
+    }
+
+    a {
+      font-size: 0.875rem;
+      color: $color-muted;
+    }
+  }
+}
+
+.narrow {
+  max-width: 560px;
+}
+
+.page-banner {
+  padding-block: $space-8;
+  background: $color-cream;
+
+  &__title {
+    font-weight: 300;
+  }
+
+  &__description {
+    margin: 0;
+    color: $color-muted;
+  }
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: $space-3;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+
+  li + li::before {
+    content: "／";
+    padding-inline: $space-1;
+    color: $color-muted;
+  }
+
+  a {
+    color: $color-muted;
+    text-decoration: none;
+  }
+}

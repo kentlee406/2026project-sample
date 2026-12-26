@@ -1,0 +1,115 @@
+@use "../abstracts" as *;
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: $space-2;
+}
+
+.icon-btn {
+  @include reset-button;
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+
+  &:hover {
+    background: $color-peach;
+    color: $color-accent;
+  }
+
+  &--outline {
+    border: 1px solid $color-border;
+  }
+
+  &.is-active svg {
+    fill: currentColor;
+  }
+}
+
+.link-btn {
+  @include reset-button;
+  text-decoration: underline;
+  font-size: 0.875rem;
+}
+
+.chip {
+  display: inline-block;
+  margin: 0 $space-2 $space-2 0;
+  padding: $space-1 $space-3;
+  border: 1px solid $color-border;
+  border-radius: 999px;
+  background: $color-bg;
+  color: $color-ink;
+  font-size: 0.875rem;
+
+  &.is-active {
+    border-color: $color-ink;
+    background: $color-ink;
+    color: $color-white;
+  }
+
+  &--lg {
+    flex-shrink: 0;
+    margin: 0;
+    padding: $space-2 $space-4;
+    font-size: 1rem;
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: $space-2;
+  margin-bottom: $space-8;
+  overflow-x: auto;
+}
+
+.segmented {
+  display: flex;
+  margin-bottom: $space-6;
+  padding: $space-1;
+  border-radius: 999px;
+  background: $color-peach;
+
+  button {
+    @include reset-button;
+    flex: 1;
+    padding: $space-2;
+    border-radius: 999px;
+
+    &.is-active {
+      background: $color-white;
+      font-weight: 600;
+    }
+  }
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  align-self: flex-start;
+  padding: $space-1;
+  border: 1px solid $color-border;
+  border-radius: 999px;
+
+  button {
+    @include reset-button;
+    width: 32px;
+    height: 32px;
+
+    &:disabled {
+      opacity: 0.3;
+    }
+  }
+
+  span {
+    min-width: 24px;
+    text-align: center;
+  }
+}

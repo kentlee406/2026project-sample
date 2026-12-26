@@ -1,0 +1,247 @@
+@use "../abstracts" as *;
+
+// >= 768px 固定在上方；< 768px 固定在下方
+.site-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: $z-header;
+  height: $header-height;
+  background: $color-bg;
+  border-bottom: 1px solid $color-border;
+
+  @include mobile {
+    top: auto;
+    bottom: 0;
+    height: $header-height-mobile;
+    border-top: 1px solid $color-border;
+    border-bottom: 0;
+  }
+
+  &__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+
+    @include mobile {
+      padding-inline: $space-2;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    color: $color-ink;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+
+    svg {
+      color: $color-accent;
+    }
+
+    // 手機版底部列空間有限，以「首頁」取代品牌字樣
+    @include mobile {
+      display: none;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    gap: $space-6;
+    height: 100%;
+
+    @media (min-width: 768px) and (max-width: 991.98px) {
+      gap: $space-3;
+    }
+
+    @include mobile {
+      flex: 1;
+      justify-content: space-around;
+      gap: 0;
+    }
+  }
+
+  &__link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: $color-muted;
+    border-bottom: 2px solid transparent;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &.is-active {
+      border-color: $color-accent;
+      color: $color-ink;
+    }
+
+    @include mobile {
+      flex-direction: column;
+      gap: $space-1;
+      font-size: 0.75rem;
+
+      &--guide {
+        display: none;
+      }
+    }
+
+    &-icon {
+      @include desktop {
+        display: none;
+      }
+    }
+
+    // 768～991px 隱藏「首頁」文字連結，由品牌 Logo 代替
+    &--home {
+      @media (min-width: 768px) and (max-width: 991.98px) {
+        display: none;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+
+    .btn {
+      white-space: nowrap;
+    }
+
+    @include mobile {
+      gap: 0;
+    }
+  }
+
+  &__desktop {
+    @include mobile {
+      display: none !important;
+    }
+  }
+
+  &__mobile {
+    @include desktop {
+      display: none !important;
+    }
+  }
+
+  &__menu {
+    position: absolute;
+    right: $space-2;
+    bottom: 100%;
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+    margin-bottom: $space-2;
+    padding: $space-2;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+    background: $color-bg;
+
+    a,
+    button {
+      @include reset-button;
+      padding: $space-3 $space-4;
+      color: $color-ink;
+      text-align: left;
+      text-decoration: none;
+    }
+
+    @include desktop {
+      display: none;
+    }
+  }
+}
+
+.search-panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  padding-block: $space-4;
+  background: $color-cream;
+
+  // 手機版往上展開
+  @include mobile {
+    top: auto;
+    bottom: 100%;
+    border-top: 1px solid $color-border;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    max-width: 640px;
+
+    @include mobile {
+      flex-direction: column-reverse;
+    }
+  }
+
+  &__form {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    padding: $space-1 $space-2 $space-1 $space-4;
+    border: 1px solid $color-accent;
+    border-radius: 999px;
+    background: $color-white;
+
+    input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: none;
+
+      // 已有關閉按鈕，隱藏瀏覽器內建的清除鈕
+      &::-webkit-search-cancel-button {
+        display: none;
+      }
+    }
+  }
+
+  &__results {
+    max-height: 56vh;
+    overflow-y: auto;
+    padding: $space-2;
+    border-radius: $radius;
+    background: $color-white;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    padding: $space-2;
+    color: $color-ink;
+    text-decoration: none;
+
+    strong,
+    small {
+      display: block;
+    }
+
+    small {
+      color: $color-muted;
+    }
+  }
+
+  &__empty {
+    margin: 0;
+    padding: $space-3;
+  }
+
+  &__all {
+    @include reset-button;
+    width: 100%;
+    padding: $space-3;
+    color: $color-accent;
+  }
+}

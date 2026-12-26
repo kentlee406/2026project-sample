@@ -1,0 +1,39 @@
+// 覆寫 Bootstrap 變數（需在 bootstrap/variables 之前載入）
+$primary: $color-ink;
+$secondary: $color-muted;
+$body-bg: $color-bg;
+$body-color: $color-ink;
+$link-color: $color-accent;
+$border-color: $color-border;
+
+$font-family-sans-serif: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+
+$spacer: 16px;
+$grid-gutter-width: 24px;
+
+// Bootstrap 預設部分內距不是 4 的倍數（例如 6px），在此調整
+$input-btn-padding-y: 8px;
+$input-btn-padding-x: 16px;
+$input-btn-padding-y-sm: 4px;
+$input-btn-padding-x-sm: 12px;
+$input-btn-padding-y-lg: 12px;
+$input-btn-padding-x-lg: 24px;
+$badge-padding-y: 4px;
+$badge-padding-x: 8px;
+$headings-margin-bottom: 8px;
+$paragraph-margin-bottom: 16px;
+$label-margin-bottom: 8px;
+$table-cell-padding-y: 12px;
+$table-cell-padding-x: 8px;
+$form-feedback-margin-top: 4px;
+$alert-padding-y: 16px;
+$alert-padding-x: 16px;
+$modal-inner-padding: 24px;
+$modal-header-padding-y: 16px;
+$modal-header-padding-x: 24px;
+
+$btn-border-radius: 999px;
+$btn-border-radius-sm: 999px;
+$btn-border-radius-lg: 999px;
+$input-border-radius: 12px;
+$modal-content-border-radius: 16px;

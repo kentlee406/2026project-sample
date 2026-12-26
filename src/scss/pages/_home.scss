@@ -1,0 +1,66 @@
+@use "../abstracts" as *;
+
+.hero {
+  padding-block: $space-12;
+
+  &__title {
+    margin-bottom: $space-6;
+    font-size: clamp(2.25rem, 6vw, 3.5rem);
+    font-weight: 300;
+  }
+
+  &__lead {
+    max-width: 440px;
+    margin-bottom: $space-8;
+    color: $color-muted;
+  }
+
+  &__art {
+    position: relative;
+    overflow: hidden;
+    border-radius: 240px 240px $radius $radius;
+    background: $color-sage;
+
+    svg:not(.app-icon) {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  &__shadow {
+    fill: rgba($color-ink, 0.06);
+  }
+
+  &__cat {
+    fill: $color-cream;
+  }
+
+  &__eye {
+    fill: $color-ink;
+  }
+
+  &__nose {
+    fill: $color-tan;
+  }
+
+  &__badge {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    padding: $space-2 $space-4;
+    border-radius: 12px;
+    background: $color-bg;
+    font-size: 0.875rem;
+
+    &--price {
+      top: 32%;
+      left: $space-4;
+    }
+
+    &--tag {
+      top: 40%;
+      right: $space-4;
+    }
+  }
+}

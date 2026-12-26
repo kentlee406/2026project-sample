@@ -1,0 +1,128 @@
+@use "../abstracts" as *;
+
+.filter-panel {
+  @include panel;
+  padding: $space-4;
+
+  &__toggle {
+    @include desktop {
+      display: none;
+    }
+  }
+
+  // 手機版收合時只保留標題列
+  @include mobile {
+    &:not(.is-open) {
+      fieldset {
+        display: none;
+      }
+
+      .filter-panel__head {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $space-4;
+
+    h2 {
+      margin: 0;
+      font-size: 1rem;
+    }
+  }
+
+  &__hint {
+    margin: $space-1 0 0;
+    font-size: 0.75rem;
+    color: $color-muted;
+  }
+}
+
+.list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $space-4;
+  margin-bottom: $space-4;
+  font-size: 0.875rem;
+  color: $color-muted;
+}
+
+.product-detail {
+  &__image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1;
+    margin-bottom: $space-2;
+    border-radius: $radius;
+    background: $color-mint;
+    color: $color-accent;
+  }
+
+  &__thumb {
+    @include reset-button;
+    width: 64px;
+    height: 64px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: $color-peach;
+    color: $color-accent;
+
+    &.is-active {
+      border-color: $color-ink;
+    }
+  }
+
+  &__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-3;
+    margin-bottom: $space-1;
+    font-size: 1.75rem;
+
+    del {
+      font-size: 1rem;
+      color: $color-muted;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+    }
+  }
+
+  &__unit {
+    color: $color-accent;
+    font-weight: 600;
+  }
+
+  &__description {
+    max-width: 640px;
+  }
+
+  th {
+    width: 32%;
+    color: $color-muted;
+    font-weight: 400;
+  }
+}
+
+.nutrition {
+  display: grid;
+  grid-template-columns: 64px 1fr 80px;
+  align-items: center;
+  gap: $space-3;
+  margin-bottom: $space-3;
+  font-size: 0.875rem;
+
+  .progress {
+    --bs-progress-height: 8px;
+    --bs-progress-bg: #{$color-peach};
+    --bs-progress-bar-bg: #{$color-accent};
+  }
+}

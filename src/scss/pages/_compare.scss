@@ -1,0 +1,90 @@
+@use "../abstracts" as *;
+
+// 欄數由 --compare-columns 控制：< 768px 為 2 欄，否則 3 欄
+.compare {
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(var(--compare-columns, 3), minmax(0, 1fr));
+    gap: $space-4;
+
+    @include mobile {
+      gap: $space-2;
+    }
+  }
+
+  &__selects {
+    position: sticky;
+    top: $header-height;
+    z-index: $z-compare-sticky;
+    padding-block: $space-3;
+    background: $color-bg;
+
+    @include mobile {
+      top: 0;
+    }
+  }
+
+  &__product {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-1;
+    text-align: center;
+  }
+
+  &__image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 160px;
+    margin-bottom: $space-2;
+    border-radius: $radius;
+    background: $color-mint;
+    color: $color-accent;
+  }
+
+  &__placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: $space-2;
+    width: 100%;
+    min-height: 160px;
+    padding: $space-3;
+    border: 2px dashed $color-tan;
+    border-radius: $radius;
+
+    small {
+      color: $color-muted;
+    }
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    margin: $space-8 0 0;
+    padding-bottom: $space-3;
+    font-size: 1.125rem;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__line {
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $space-1;
+    padding-block: $space-3;
+    text-align: center;
+
+    small {
+      color: $color-muted;
+    }
+  }
+}

@@ -1,0 +1,24 @@
+@use "../abstracts" as *;
+
+.article {
+  max-width: 720px;
+
+  &__cover {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 240px;
+    margin-bottom: $space-8;
+    border-radius: $radius;
+    color: $color-accent;
+  }
+
+  &__cta {
+    @include panel;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $space-4;
+    margin-top: $space-6;
+  }
+}

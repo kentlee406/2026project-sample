@@ -1,0 +1,52 @@
+@use "../abstracts" as *;
+
+.tag {
+  background: $color-peach;
+  color: $color-ink;
+  font-weight: 400;
+
+  &--strong {
+    background: $color-tan;
+  }
+}
+
+.count-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 20px;
+  padding: 0 $space-1;
+  border-radius: 999px;
+  background: $color-accent;
+  color: $color-white;
+  font-size: 0.75rem;
+  line-height: 20px;
+  text-align: center;
+}
+
+.ingredient {
+  padding: $space-1 $space-3;
+  border-radius: $radius-sm;
+  background: $color-mint;
+
+  &.is-main {
+    background: $color-sage;
+  }
+}
+
+.thumb {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-sm;
+  background: $color-mint;
+  color: $color-accent;
+
+  &--lg {
+    width: 80px;
+    height: 80px;
+  }
+}

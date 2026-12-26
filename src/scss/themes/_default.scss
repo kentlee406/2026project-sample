@@ -1,0 +1,22 @@
+@use "../abstracts" as *;
+
+// 色調輔助類別（文章封面等）
+.tone-sage {
+  background: $color-sage;
+}
+
+.tone-tan {
+  background: $color-tan;
+}
+
+.tone-peach {
+  background: $color-peach;
+}
+
+.text-accent {
+  color: $color-accent;
+}
+
+.btn-outline-primary {
+  --bs-btn-border-color: #{$color-muted};
+}

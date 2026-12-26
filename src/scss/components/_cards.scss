@@ -1,0 +1,161 @@
+@use "../abstracts" as *;
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  &__media {
+    position: relative;
+    margin-bottom: $space-2;
+  }
+
+  &__image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1;
+    border-radius: $radius;
+    background: $color-mint;
+    color: $color-accent;
+  }
+
+  &__tag {
+    position: absolute;
+    top: $space-3;
+    left: $space-3;
+    padding: $space-1 $space-2;
+    border-radius: 999px;
+    background: $color-bg;
+    color: $color-accent;
+    font-size: 0.75rem;
+
+    &:empty {
+      display: none;
+    }
+
+    &.is-best {
+      background: $color-ink;
+      color: $color-white;
+    }
+  }
+
+  &__favorite {
+    @include reset-button;
+    position: absolute;
+    top: $space-2;
+    right: $space-2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: $color-bg;
+
+    &.is-active {
+      color: $color-accent;
+
+      svg {
+        fill: currentColor;
+      }
+    }
+  }
+
+  &__brand,
+  &__unit {
+    margin-bottom: $space-1;
+    font-size: 0.75rem;
+    color: $color-muted;
+  }
+
+  &__name {
+    margin-bottom: $space-1;
+    font-size: 1rem;
+    font-weight: 400;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+
+  &__price {
+    margin-bottom: 0;
+  }
+
+  &__unit {
+    margin-bottom: $space-3;
+  }
+
+  &__compare {
+    margin: $space-3 0 0;
+    font-size: 0.875rem;
+    color: $color-muted;
+  }
+
+  .btn {
+    @include mobile {
+      padding-inline: $space-2;
+      font-size: 0.875rem;
+    }
+  }
+}
+
+.category-card {
+  @include panel($color-peach);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-2;
+  color: $color-ink;
+  text-decoration: none;
+
+  svg {
+    color: $color-accent;
+  }
+
+  small {
+    color: $color-muted;
+  }
+}
+
+.article-card {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  color: $color-ink;
+  text-decoration: none;
+
+  &__cover {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 8 / 5;
+    border-radius: $radius;
+    color: $color-accent;
+  }
+
+  &__meta,
+  &__summary {
+    font-size: 0.875rem;
+    color: $color-muted;
+  }
+}
+
+.panel {
+  @include panel;
+}
+
+.empty-state {
+  @include panel;
+  padding: $space-12 $space-4;
+  text-align: center;
+}
+
+.note {
+  @include panel;
+  padding: $space-4;
+  font-size: 0.875rem;
+  color: $color-muted;
+}

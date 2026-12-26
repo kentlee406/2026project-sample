@@ -1,0 +1,22 @@
+@use "../abstracts" as *;
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+}
+
+.note-text {
+  margin-top: $space-4;
+  font-size: 0.75rem;
+  color: $color-muted;
+}
+
+.app-icon {
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

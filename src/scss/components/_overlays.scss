@@ -1,0 +1,101 @@
+@use "../abstracts" as *;
+
+.app-modal {
+  max-width: 400px;
+  margin-inline: auto;
+  padding-inline: $space-4;
+}
+
+.app-toast {
+  position: fixed;
+  top: $header-height + $space-4;
+  left: 50%;
+  z-index: $z-toast;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - #{$space-8});
+  pointer-events: none;
+
+  @include mobile {
+    top: $space-4;
+  }
+
+  &__body {
+    display: block;
+    padding: $space-3 $space-5;
+    border-radius: $radius;
+    background: $color-ink;
+    color: $color-white;
+    text-align: center;
+  }
+}
+
+.compare-bar {
+  position: fixed;
+  bottom: $space-6;
+  left: 50%;
+  z-index: $z-floating;
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - #{$space-8});
+  padding: $space-2 $space-2 $space-2 $space-6;
+  border-radius: 999px;
+  background: $color-ink;
+  color: $color-white;
+
+  @include mobile {
+    bottom: $header-height-mobile + $space-2;
+    gap: $space-2;
+    padding-left: $space-4;
+  }
+
+  &__text {
+    margin: 0;
+
+    small {
+      display: block;
+      opacity: 0.8;
+    }
+  }
+
+  &__names {
+    @include mobile {
+      display: none;
+    }
+  }
+
+  &__clear {
+    @include reset-button;
+    flex-shrink: 0;
+  }
+
+  .btn {
+    flex-shrink: 0;
+  }
+}
+
+.floating-cart {
+  position: fixed;
+  right: $space-8;
+  bottom: $space-8;
+  z-index: $z-floating;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: $color-ink;
+  color: $color-white;
+
+  &:hover {
+    color: $color-white;
+  }
+
+  @include mobile {
+    display: none;
+  }
+}

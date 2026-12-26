@@ -1,0 +1,32 @@
+@use "../abstracts" as *;
+
+// 固定的 Header 需預留空間
+body {
+  padding-top: $header-height;
+
+  @include mobile {
+    padding-top: 0;
+    padding-bottom: $header-height-mobile;
+  }
+}
+
+.site-main {
+  min-height: 60vh;
+}
+
+a {
+  text-underline-offset: $space-1;
+}
+
+fieldset {
+  margin-bottom: $space-6;
+}
+
+legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: $space-2;
+  font-size: 0.875rem;
+  color: $color-muted;
+}

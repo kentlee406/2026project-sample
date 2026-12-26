@@ -1,0 +1,24 @@
+// 7-1 pattern 進入點
+// 1. abstracts 由各檔案以 @use 引入，不輸出 CSS
+// 2. vendors
+@use "vendors/bootstrap";
+// 3. base
+@use "base/base";
+@use "base/typography";
+// 4. layout
+@use "layout/header";
+@use "layout/footer";
+@use "layout/sections";
+// 5. components
+@use "components/buttons";
+@use "components/cards";
+@use "components/badges";
+@use "components/overlays";
+// 6. pages
+@use "pages/home";
+@use "pages/products";
+@use "pages/compare";
+@use "pages/guide";
+@use "pages/checkout";
+// 7. themes
+@use "themes/default";
