@@ -119,6 +119,33 @@
     background: $color-cream;
   }
 
+  &__toggle {
+    align-self: center;
+    margin-left: auto;
+    color: $color-muted;
+  }
+
+  &__body {
+    margin-top: $space-3;
+    padding-top: $space-3;
+    border-top: 1px dashed $color-border;
+    font-size: 0.875rem;
+    color: $color-muted;
+
+    ol {
+      margin: 0;
+      padding-left: $space-6;
+    }
+
+    li + li {
+      margin-top: $space-2;
+    }
+
+    .note-text {
+      margin: $space-3 0 0;
+    }
+  }
+
   &__head {
     display: flex;
     align-items: flex-start;

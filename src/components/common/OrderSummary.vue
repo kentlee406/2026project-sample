@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { getProduct } from '../../data/products'
-import { paymentLabels } from '../../stores/orders'
+import { atmAccount, paymentLabels } from '../../stores/orders'
 import { formatPrice } from '../../utils/format'
 
 const props = defineProps({ order: { type: Object, required: true } })
@@ -10,6 +10,7 @@ const rows = computed(() => [
   ['訂單編號', props.order.orderNo],
   ['訂單狀態', props.order.status],
   ['付款方式', paymentLabels[props.order.payment] + (props.order.cardLast4 ? `（末 4 碼 ${props.order.cardLast4}）` : '')],
+  ...(props.order.payment === 'atm' ? [['轉帳帳號', atmAccount(props.order.orderNo)]] : []),
   ['收件人', props.order.name],
   ['手機號碼', props.order.phone],
   ['收件地址', props.order.address],

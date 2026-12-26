@@ -22,4 +22,7 @@ export function confirmPayment(orderNo) {
   save('orders', state.list)
 }
 
+// 示意用虛擬帳號：由訂單編號產生，每筆訂單各不相同（銀行代碼 000 不存在）
+export const atmAccount = (orderNo) => `（000）9990-${orderNo.slice(2, 6)}-${orderNo.slice(6)}`
+
 export const paymentLabels = { card: '信用卡', atm: 'ATM 轉帳', cod: '貨到付款' }

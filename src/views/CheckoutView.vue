@@ -94,7 +94,18 @@ function submit(event) {
           <label class="payment-option__head">
             <input v-model="form.payment" type="radio" class="form-check-input" name="payment" :value="key" />
             <span><strong>{{ label }}</strong><small>{{ paymentHints[key] }}</small></span>
+            <AppIcon v-if="key !== 'cod'" :name="form.payment === key ? 'chevron-up' : 'chevron-down'" :size="20"
+              class="payment-option__toggle" />
           </label>
+
+          <div v-if="key === 'atm' && form.payment === 'atm'" class="payment-option__body">
+            <ol>
+              <li>送出訂單後，系統會產生這筆訂單<strong>專屬的虛擬帳號</strong>。</li>
+              <li>請在 3 天內用 ATM、網路銀行或行動銀行轉帳到這組帳號，金額需與訂單相同。</li>
+              <li>銀行收到款項後會自動確認付款，<strong>不需要回報帳號末五碼</strong>。</li>
+            </ol>
+            <p class="note-text"><AppIcon name="info" :size="16" /> 轉帳帳號會顯示在訂單頁，也能用「訂單查詢」再次查看。逾期未付款的訂單會自動取消。</p>
+          </div>
 
           <div v-if="key === 'card' && form.payment === 'card'" class="row g-3 pt-3">
             <div class="col-12">

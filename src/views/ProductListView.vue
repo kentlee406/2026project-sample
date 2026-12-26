@@ -66,8 +66,8 @@ const selectCategory = (key) => router.push({ path: '/products', query: key ? { 
   <PageBanner title="幫毛孩找飼料" description="選分類，再依毛孩的狀況篩選。條件都是選填，選越多推薦越準。" :trail="[{ label: '商品' }]" />
 
   <div class="container section">
-    <div class="tabs">
-      <button type="button" class="chip chip--lg" :class="{ 'is-active': !category }" @click="selectCategory()">全部商品</button>
+    <div class="tabs tabs--categories">
+      <button type="button" class="chip chip--lg" :class="{ 'is-active': !category }" @click="selectCategory()">全部飼料</button>
       <button v-for="item in categories" :key="item.key" type="button" class="chip chip--lg"
         :class="{ 'is-active': category?.key === item.key }" @click="selectCategory(item.key)">{{ item.label }}</button>
     </div>

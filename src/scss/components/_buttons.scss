@@ -67,6 +67,18 @@
   gap: $space-2;
   margin-bottom: $space-8;
   overflow-x: auto;
+
+  // 商品分類：手機版改為「全部」一列、其餘兩欄，避免出現水平捲軸
+  &--categories {
+    @include mobile {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+
+      > :first-child {
+        grid-column: 1 / -1;
+      }
+    }
+  }
 }
 
 .segmented {

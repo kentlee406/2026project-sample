@@ -25,7 +25,7 @@ function confirm() {
     <template v-if="order">
       <OrderSummary :order="order" />
       <p v-if="order.payment === 'atm'" class="note mt-3">
-        示意轉帳帳號：（000）0000-0000-0000，請於 3 天內完成付款。此為展示用，請勿實際轉帳。
+        請於 3 天內轉帳到上方的轉帳帳號，金額需與訂單相同。此為展示用，請勿實際轉帳。
       </p>
       <p v-else-if="order.payment === 'card'" class="note mt-3">示意畫面：按下確認付款不會真的扣款。</p>
       <button v-if="order.status === '待付款'" type="button" class="btn btn-primary w-100 mt-3" @click="confirm">
