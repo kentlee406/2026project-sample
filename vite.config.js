@@ -3,6 +3,8 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // GitHub Pages 會放在 /<repo>/ 子路徑下，使用相對路徑避免 JS/CSS 載入 404
+  base: './',
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
