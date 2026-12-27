@@ -1,0 +1,19 @@
+@use "../abstracts" as *;
+
+.pagination-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-2;
+  margin-top: $space-8;
+
+  .is-current {
+    background: $color-ink;
+    color: $color-white;
+  }
+
+  button:disabled {
+    opacity: 0.3;
+    pointer-events: none;
+  }
+}

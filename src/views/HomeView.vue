@@ -53,14 +53,13 @@ const countOf = (key) => products.filter((p) => p.category === key).length
         <h2>依分類挑選</h2>
         <RouterLink to="/products">查看全部商品</RouterLink>
       </div>
-      <div class="row g-3">
-        <div v-for="category in categories" :key="category.key" class="col-6 col-md-3">
-          <RouterLink :to="{ path: '/products', query: { category: category.key } }" class="category-card">
-            <AppIcon :name="category.icon" :size="32" />
-            <strong>{{ category.label }}</strong>
-            <small>{{ countOf(category.key) }} 件商品</small>
-          </RouterLink>
-        </div>
+      <div class="card-grid card-grid--2 card-grid--md-4 gap-3">
+        <RouterLink v-for="category in categories" :key="category.key"
+          :to="{ path: '/products', query: { category: category.key } }" class="category-card">
+          <AppIcon :name="category.icon" :size="32" />
+          <strong>{{ category.label }}</strong>
+          <small>{{ countOf(category.key) }} 件商品</small>
+        </RouterLink>
       </div>
     </div>
   </section>
@@ -89,10 +88,8 @@ const countOf = (key) => products.filter((p) => p.category === key).length
         <h2>本月精選</h2>
         <RouterLink to="/products">查看全部商品</RouterLink>
       </div>
-      <div class="row g-3">
-        <div v-for="product in featured" :key="product.id" class="col-6 col-lg-3">
-          <ProductCard :product="product" />
-        </div>
+      <div class="card-grid card-grid--2 card-grid--lg-4 gap-3">
+        <ProductCard v-for="product in featured" :key="product.id" :product="product" />
       </div>
     </div>
   </section>
@@ -103,10 +100,8 @@ const countOf = (key) => products.filter((p) => p.category === key).length
         <h2>選購指南</h2>
         <RouterLink to="/guide">所有文章</RouterLink>
       </div>
-      <div class="row g-4">
-        <div v-for="article in articles.slice(0, 3)" :key="article.id" class="col-12 col-md-4">
-          <ArticleCard :article="article" />
-        </div>
+      <div class="card-grid card-grid--md-3 gap-4">
+        <ArticleCard v-for="article in articles.slice(0, 3)" :key="article.id" :article="article" />
       </div>
     </div>
   </section>

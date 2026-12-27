@@ -186,10 +186,8 @@ const related = computed(() =>
         <h2 class="h4">同類商品</h2>
         <RouterLink :to="{ path: '/products', query: { category: category.key } }">查看全部{{ category.label }}</RouterLink>
       </div>
-      <div class="row g-3">
-        <div v-for="item in related" :key="item.id" class="col-6 col-lg-3">
-          <ProductCard :product="item" />
-        </div>
+      <div class="card-grid card-grid--2 card-grid--lg-4 gap-3">
+        <ProductCard v-for="item in related" :key="item.id" :product="item" />
       </div>
       <p class="note-text">示意用商品資料，品牌、價格與營養數值皆為虛構</p>
     </section>

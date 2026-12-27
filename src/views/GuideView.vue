@@ -15,10 +15,8 @@ const list = computed(() => articles.filter((a) => active.value === '全部' || 
       <button v-for="item in articleCategories" :key="item" type="button" class="chip chip--lg"
         :class="{ 'is-active': active === item }" @click="active = item">{{ item }}</button>
     </div>
-    <div class="row g-4">
-      <div v-for="article in list" :key="article.id" class="col-12 col-sm-6 col-lg-4">
-        <ArticleCard :article="article" />
-      </div>
+    <div class="card-grid card-grid--sm-2 card-grid--lg-3 gap-4">
+      <ArticleCard v-for="article in list" :key="article.id" :article="article" />
     </div>
     <p class="note-text">示意文章，內容僅供參考；毛孩的健康問題請諮詢獸醫。</p>
   </div>

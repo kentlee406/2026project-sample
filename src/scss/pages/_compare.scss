@@ -50,6 +50,7 @@
     justify-content: center;
     align-items: center;
     gap: $space-2;
+    flex: 1; // 與同列已選商品等高
     width: 100%;
     min-height: 160px;
     padding: $space-3;

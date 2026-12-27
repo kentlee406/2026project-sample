@@ -44,13 +44,15 @@ src/
 | `vendors/`    | Bootstrap 5（只引入用到的模組）                                 |
 | `base/`       | 全域元素與文字樣式                                              |
 | `layout/`     | Header、Footer、區塊版面                                        |
-| `components/` | 按鈕、卡片、標籤、浮層                                          |
+| `components/` | 按鈕、卡片、標籤、浮層、分頁                                     |
 | `pages/`      | 各頁面專屬樣式                                                  |
 | `themes/`     | 色調輔助類別                                                    |
 
 `scss/main.scss` 依序引入上述檔案。樣式集中在 `scss/`，Vue 元件內不寫 `<style>`。
 
 **間距規範**：margin、padding、gap 一律使用 4 的倍數，請優先用 `$space-*` 變數。模板中的 Bootstrap 間距類別（`*-1`～`*-5` = 4、8、16、24、48px）也符合此規則。Bootstrap 預設非 4 倍數的元件內距已在 `abstracts/_bootstrap-variables.scss` 覆寫。
+
+**卡片等高**：卡片列表請用 `card-grid` 包住，不要用 `row`／`col-*`。例如 `card-grid card-grid--2 card-grid--md-3 gap-3` 代表手機 2 欄、768px 以上 3 欄，整組卡片在任何寬度都會等高。
 
 ## 元件使用規劃
 
@@ -77,6 +79,7 @@ src/
 | `QuantityStepper` | `v-model`、`min`                           | 商品詳情、購物車            |
 | `CheckoutSteps`   | `current`（1～4）                          | 結帳、付款、完成            |
 | `OrderSummary`    | `order`                                    | 付款、完成、訂單查詢        |
+| `BasePagination`  | `v-model`、`page-count`、`label`           | 商品列表                    |
 
 ### product
 
@@ -104,7 +107,7 @@ src/
 | 路徑                       | name             | 頁面元件            | 需登入 | 說明                                                                    |
 | -------------------------- | ---------------- | ------------------- | :----: | ----------------------------------------------------------------------- |
 | `/`                        | `home`           | `HomeView`          |        | 首頁                                                                    |
-| `/products`                | `products`       | `ProductListView`   |        | 商品列表。`?category=dog-food｜dog-can｜cat-food｜cat-can`、`?q=關鍵字` |
+| `/products`                | `products`       | `ProductListView`   |        | 商品列表。`?category=dog-food｜dog-can｜cat-food｜cat-can`、`?q=關鍵字`、`?page=頁碼` |
 | `/products/:id`            | `product`        | `ProductDetailView` |        | 商品詳情                                                                |
 | `/compare`                 | `compare`        | `CompareView`       |        | 商品比較                                                                |
 | `/guide`                   | `guide`          | `GuideView`         |        | 選購指南                                                                |
@@ -133,6 +136,6 @@ src/
 
 ## 可調整的設定
 
-`src/data/config.js`：運費 `SHIPPING_FEE`、登入限制 `REQUIRE_LOGIN`、示範帳號 `DEMO_USER`。
+`src/data/config.js`：運費 `SHIPPING_FEE`、商品列表每頁數量 `PRODUCTS_PER_PAGE`、登入限制 `REQUIRE_LOGIN`、示範帳號 `DEMO_USER`。
 
 > 這是展示用專案，帳號密碼以明文存在瀏覽器，付款流程不會真的扣款，請勿輸入真實資料。

@@ -1,5 +1,30 @@
 @use "../abstracts" as *;
 
+// 卡片格線：grid-auto-rows: 1fr 讓整組卡片（含不同列）在任何寬度都等高
+// 欄數用 card-grid--{n} 與 card-grid--{斷點}-{n} 設定，間距用 gap-*
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--card-columns, 1), minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+
+  @for $n from 1 through 4 {
+    &--#{$n} {
+      --card-columns: #{$n};
+    }
+  }
+
+  // 斷點與 Bootstrap 相同
+  @each $name, $width in (sm: 576px, md: 768px, lg: 992px) {
+    @media (min-width: $width) {
+      @for $n from 1 through 4 {
+        &--#{$name}-#{$n} {
+          --card-columns: #{$n};
+        }
+      }
+    }
+  }
+}
+
 .product-card {
   display: flex;
   flex-direction: column;
@@ -90,8 +115,15 @@
 
   &__compare {
     margin: $space-3 0 0;
+    padding-left: $space-6;
     font-size: 0.875rem;
     color: $color-muted;
+
+    // Bootstrap 以 em 計算勾選框間距，14px 字級下會得到非 4 的倍數
+    .form-check-input {
+      margin-top: $space-1;
+      margin-left: -$space-6;
+    }
   }
 
   .btn {

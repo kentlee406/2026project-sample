@@ -48,8 +48,13 @@
   align-items: center;
   gap: $space-4;
   margin-bottom: $space-4;
+  scroll-margin-top: $header-height + $space-4; // 換頁捲動時避開固定的 Header
   font-size: 0.875rem;
   color: $color-muted;
+
+  @include mobile {
+    scroll-margin-top: $space-4;
+  }
 }
 
 .product-detail {
