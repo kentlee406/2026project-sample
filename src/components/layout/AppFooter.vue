@@ -31,15 +31,13 @@ const groups = [
           <p class="site-footer__brand"><AppIcon name="paw" /> 毛孩選物</p>
           <p class="text-body-secondary">選得明白，寵得更好</p>
         </div>
-        <div class="col-12 col-md-8">
-          <div v-for="group in groups" :key="group.title" class="site-footer__group">
-            <h2 class="site-footer__title">{{ group.title }}</h2>
-            <ul class="site-footer__links">
-              <li v-for="link in group.links" :key="link.label">
-                <RouterLink :to="link.to">{{ link.label }}</RouterLink>
-              </li>
-            </ul>
-          </div>
+        <div v-for="group in groups" :key="group.title" class="site-footer__group col-12 col-md">
+          <h2 class="site-footer__title">{{ group.title }}</h2>
+          <ul class="site-footer__links list-unstyled">
+            <li v-for="link in group.links" :key="link.label">
+              <RouterLink :to="link.to">{{ link.label }}</RouterLink>
+            </li>
+          </ul>
         </div>
       </div>
       <p class="site-footer__copyright">© 毛孩選物｜專題作品，僅供展示</p>

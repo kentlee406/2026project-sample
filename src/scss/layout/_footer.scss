@@ -9,6 +9,10 @@
     text-decoration: none;
   }
 
+  li {
+    margin-bottom: $space-2;
+  }
+
   &__brand {
     display: flex;
     align-items: center;
@@ -17,47 +21,45 @@
     font-weight: 700;
   }
 
-  // 每組一列：標題在左、連結在右；每欄固定 4 個字寬，讓三列上下對齊
-  &__group,
-  &__links {
-    display: flex;
-    gap: $space-6;
-
-    @include mobile {
-      gap: $space-3;
-    }
-
-    @media (max-width: 359.98px) {
-      gap: $space-1;
-    }
+  &__title {
+    margin-bottom: $space-3;
+    font-size: 1rem;
   }
 
-  &__group {
-    margin-bottom: $space-3;
+  // 手機版每組一列：標題在左、連結在右；每欄固定 4 個字寬，讓三列上下對齊
+  @include mobile {
+    &__group,
+    &__links {
+      display: flex;
+      gap: $space-3;
 
-    @include mobile {
+      @media (max-width: 359.98px) {
+        gap: $space-1;
+      }
+    }
+
+    &__group {
+      margin-top: $space-3;
       font-size: 0.875rem;
     }
-  }
 
-  &__links {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
+    &__links {
+      margin: 0;
+    }
 
-  &__title,
-  li {
-    flex-shrink: 0;
-    width: 4em;
-    white-space: nowrap;
-  }
+    &__title,
+    li {
+      flex-shrink: 0;
+      width: 4em;
+      margin: 0;
+      white-space: nowrap;
+    }
 
-  &__title {
-    margin: 0;
-    font-size: inherit;
-    line-height: inherit;
-    text-align-last: justify; // 兩個字的標題撐開到與四個字同寬
+    &__title {
+      font-size: inherit;
+      line-height: inherit;
+      text-align-last: justify; // 兩個字的標題撐開到與四個字同寬
+    }
   }
 
   &__copyright {
