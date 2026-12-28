@@ -69,7 +69,7 @@ const countOf = (key) => products.filter((p) => p.category === key).length
       <h2 class="mb-4">更聰明的選購方式</h2>
       <div class="row g-4">
         <div v-for="feature in [
-          { icon: 'sliders', title: '篩選與推薦', text: '依體型、年齡、健康需求與預算篩選，並依符合程度推薦。' },
+          { icon: 'sliders', title: '篩選與排序', text: '依體型、年齡、健康需求與預算篩選，並可依價格排序。' },
           { icon: 'list', title: '統一成分規格', text: '每款商品都用相同格式呈現成分與營養資訊。' },
           { icon: 'columns', title: '並排比較', text: `最多 ${maxCompare} 款商品並排，差異一眼看清楚。` },
           { icon: 'calculator', title: '單位價格換算', text: '自動換算每公斤價格，比較真實成本。' },

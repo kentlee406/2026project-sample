@@ -55,6 +55,12 @@
   @include mobile {
     scroll-margin-top: $space-4;
   }
+
+  &__sort {
+    flex-shrink: 0;
+    width: auto;
+    font-size: inherit;
+  }
 }
 
 .product-detail {

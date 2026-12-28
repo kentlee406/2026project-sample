@@ -32,15 +32,28 @@ const matches = (p) => {
   return !filters.exclude.some((name) => p.ingredients.some((i) => excludeOptions[name].includes(i)))
 }
 
-const score = (p) => filters.needs.filter((n) => p.needs.includes(n)).length
 const isCan = computed(() => category.value?.type === 'can')
+
+// 排序存在網址（?sort=price-asc），未指定時為價格由高到低
+const sortOptions = [
+  { value: 'price-desc', label: '價格由高到低' },
+  { value: 'price-asc', label: '價格由低到高' },
+]
+const DEFAULT_SORT = sortOptions[0].value
+const sort = computed({
+  get: () => (sortOptions.some((o) => o.value === route.query.sort) ? route.query.sort : DEFAULT_SORT),
+  // 改變排序時回到第 1 頁
+  set: (value) => router.replace({
+    query: { ...route.query, sort: value === DEFAULT_SORT ? undefined : value, page: undefined },
+  }),
+})
 
 const list = computed(() => {
   const source = keyword.value
     ? searchProducts(keyword.value)
     : products.filter((p) => !category.value || p.category === category.value.key)
-  const priceOf = (p) => (isCan.value ? unitPrice(p) : p.price)
-  return source.filter(matches).sort((a, b) => score(b) - score(a) || priceOf(a) - priceOf(b))
+  const direction = sort.value === 'price-asc' ? 1 : -1
+  return source.filter(matches).sort((a, b) => (a.price - b.price) * direction)
 })
 
 // 頁碼存在網址（?page=2），重新整理、分享連結與上一頁都能保留位置
@@ -73,12 +86,8 @@ const bestCans = computed(() => {
   return result
 })
 
-const sortLabel = computed(() => {
-  if (filters.needs.length) return '依符合程度推薦'
-  return isCan.value ? '依每 100g 價格由低到高' : '依價格由低到高'
-})
-
-const selectCategory = (key) => router.push({ path: '/products', query: key ? { category: key } : {} })
+// 切換分類時保留目前的排序
+const selectCategory = (key) => router.push({ path: '/products', query: { category: key, sort: route.query.sort } })
 </script>
 
 <template>
@@ -101,7 +110,9 @@ const selectCategory = (key) => router.push({ path: '/products', query: key ? { 
             <template v-if="keyword">「{{ keyword }}」的搜尋結果：</template>
             共 {{ list.length }} 項{{ category?.label ?? '商品' }}
           </span>
-          <span>{{ sortLabel }}</span>
+          <select v-model="sort" class="form-select list-head__sort" aria-label="商品排序">
+            <option v-for="option in sortOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
+          </select>
         </div>
         <div v-if="list.length" class="card-grid card-grid--2 card-grid--md-3 gap-3">
           <ProductCard v-for="product in pagedList" :key="product.id" :product="product" :best-label="bestCans[product.id]" />

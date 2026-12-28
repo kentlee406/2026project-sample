@@ -107,7 +107,7 @@ src/
 | 路徑                       | name             | 頁面元件            | 需登入 | 說明                                                                    |
 | -------------------------- | ---------------- | ------------------- | :----: | ----------------------------------------------------------------------- |
 | `/`                        | `home`           | `HomeView`          |        | 首頁                                                                    |
-| `/products`                | `products`       | `ProductListView`   |        | 商品列表。`?category=dog-food｜dog-can｜cat-food｜cat-can`、`?q=關鍵字`、`?page=頁碼` |
+| `/products`                | `products`       | `ProductListView`   |        | 商品列表。`?category=dog-food｜dog-can｜cat-food｜cat-can`、`?q=關鍵字`、`?page=頁碼`、`?sort=price-asc`（價格由低到高，預設由高到低） |
 | `/products/:id`            | `product`        | `ProductDetailView` |        | 商品詳情                                                                |
 | `/compare`                 | `compare`        | `CompareView`       |        | 商品比較                                                                |
 | `/guide`                   | `guide`          | `GuideView`         |        | 選購指南                                                                |

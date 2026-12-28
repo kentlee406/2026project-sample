@@ -47,7 +47,7 @@ function toggle(list, value) {
         <strong>主食罐</strong>：營養完整均衡，可以當正餐長期吃。<br />
         <strong>副食罐</strong>：當點心或拌飼料用，不建議長期當正餐。
       </p>
-      <p class="filter-panel__hint">罐頭依每 100g 價格由低到高排列，主食罐和副食罐各自最便宜的一款會標示「最划算」。</p>
+      <p class="filter-panel__hint">主食罐和副食罐各自每 100g 價格最低的一款會標示「最划算」。</p>
     </fieldset>
 
     <template v-else>
