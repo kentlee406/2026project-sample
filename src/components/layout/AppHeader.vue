@@ -3,9 +3,11 @@ import { ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { currentUser, logout } from '../../stores/auth'
 import { cartCount } from '../../stores/cart'
+import { favoriteCount } from '../../stores/favorites'
 import { showToast, ui } from '../../stores/ui'
 import AppIcon from '../common/AppIcon.vue'
 import SearchPanel from './SearchPanel.vue'
+import UserMenu from './UserMenu.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -67,15 +69,13 @@ function handleLogout() {
         </RouterLink>
         <RouterLink to="/favorites" class="icon-btn site-header__desktop" aria-label="我的收藏">
           <AppIcon name="heart" />
+          <span v-if="favoriteCount" class="count-badge">{{ favoriteCount }}</span>
         </RouterLink>
         <RouterLink to="/cart" class="icon-btn" aria-label="購物車">
           <AppIcon name="bag" />
           <span v-if="cartCount" class="count-badge">{{ cartCount }}</span>
         </RouterLink>
-        <button v-if="currentUser" type="button" class="btn btn-outline-primary site-header__desktop"
-          :title="currentUser.name" @click="handleLogout">
-          登出
-        </button>
+        <UserMenu v-if="currentUser" class="site-header__desktop" @logout="handleLogout" />
         <button v-else type="button" class="btn btn-outline-primary site-header__desktop" @click="ui.authOpen = true">
           <AppIcon name="user" :size="16" />
           登入／註冊

@@ -10,6 +10,7 @@ const state = reactive({ ids: load(keyOf(), []) })
 watch(currentUser, () => (state.ids = load(keyOf(), [])), { flush: 'sync' })
 
 export const favoriteProducts = computed(() => state.ids.map(getProduct).filter(Boolean))
+export const favoriteCount = computed(() => favoriteProducts.value.length)
 export const isFavorite = (id) => state.ids.includes(id)
 
 export function toggleFavorite(id) {

@@ -56,12 +56,13 @@ src/
 
 ## 元件使用規劃
 
-### layout（全站版面，只在 `App.vue` 使用；`SearchPanel` 由 `AppHeader` 使用）
+### layout（全站版面，只在 `App.vue` 使用；`SearchPanel`、`UserMenu` 由 `AppHeader` 使用）
 
 | 元件           | 說明                                                        |
 | -------------- | ----------------------------------------------------------- |
 | `AppHeader`    | 主選單與功能鈕。寬度 ≥ 768px 固定於上方，< 768px 固定於下方 |
 | `SearchPanel`  | 搜尋框與即時結果（手機版往上展開）                          |
+| `UserMenu`     | 登入後的會員下拉選單：收藏、訂單查詢、登出（桌面版）        |
 | `AppFooter`    | 頁尾連結                                                    |
 | `AuthModal`    | 登入／註冊視窗                                              |
 | `CompareBar`   | 底部比較列，顯示已選數量                                    |

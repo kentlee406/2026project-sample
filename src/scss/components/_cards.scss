@@ -33,6 +33,7 @@
   &__media {
     position: relative;
     margin-bottom: $space-2;
+    container-type: inline-size;
   }
 
   &__image {
@@ -73,16 +74,35 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 36px;
+    gap: $space-1;
+    min-width: 36px;
     height: 36px;
-    border-radius: 50%;
+    border-radius: 999px;
     background: $color-bg;
 
     &.is-active {
-      color: $color-accent;
+      padding-inline: $space-2 $space-3;
+      background: $color-accent;
+      color: $color-white;
 
       svg {
         fill: currentColor;
+      }
+    }
+
+    &-label {
+      font-size: 0.8125rem;
+      white-space: nowrap;
+    }
+
+    // 卡片較窄時（手機雙欄）只留愛心，避免蓋到左上角的標籤
+    @container (max-width: 199.98px) {
+      &.is-active {
+        padding-inline: 0;
+      }
+
+      &-label {
+        display: none;
       }
     }
   }
@@ -123,6 +143,15 @@
     .form-check-input {
       margin-top: $space-1;
       margin-left: -$space-6;
+    }
+
+    // 同組卡片有「加入比較」時才保留空間，全為罐頭的列表不會多出空白
+    &--placeholder {
+      display: none;
+
+      .card-grid:has(label.product-card__compare) & {
+        display: block;
+      }
     }
   }
 

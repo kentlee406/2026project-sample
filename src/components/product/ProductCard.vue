@@ -32,6 +32,7 @@ function onCompare(event) {
       <button type="button" class="product-card__favorite" :class="{ 'is-active': isFavorite(product.id) }"
         :aria-pressed="isFavorite(product.id)" :aria-label="`收藏 ${product.name}`" @click="toggleFavorite(product.id)">
         <AppIcon name="heart" />
+        <span v-if="isFavorite(product.id)" class="product-card__favorite-label">已收藏</span>
       </button>
     </div>
     <p class="product-card__brand">{{ product.brand }}</p>
@@ -48,5 +49,7 @@ function onCompare(event) {
       <input type="checkbox" class="form-check-input" :checked="isCompared(product.id)" @change="onCompare" />
       <span class="form-check-label">加入比較</span>
     </label>
+    <!-- 佔位：讓沒有「加入比較」的商品，購物車按鈕仍與同組卡片對齊 -->
+    <div v-else class="product-card__compare product-card__compare--placeholder form-check" aria-hidden="true"></div>
   </article>
 </template>

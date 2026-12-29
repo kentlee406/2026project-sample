@@ -158,6 +158,91 @@
   }
 }
 
+// 登入後的會員下拉選單（手機版改用 .site-header__menu）
+.user-menu {
+  position: relative;
+
+  &__trigger {
+    height: 40px;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  &__label {
+    max-width: 6em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__chevron {
+    transition: transform 0.2s;
+
+    [aria-expanded="true"] > & {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__panel {
+    position: absolute;
+    top: calc(100% + #{$space-2});
+    right: 0;
+    width: 220px;
+    padding: $space-2;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+    background: $color-bg;
+    box-shadow: 0 $space-2 $space-6 rgba($color-ink, 0.12);
+  }
+
+  &__profile {
+    margin-bottom: $space-2;
+    padding: $space-3;
+    border-bottom: 1px solid $color-border;
+
+    strong,
+    small {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+
+    strong {
+      font-size: 0.9375rem;
+    }
+
+    small {
+      color: $color-muted;
+      font-size: 0.8125rem;
+    }
+  }
+
+  &__item {
+    @include reset-button;
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    width: 100%;
+    min-height: 44px;
+    padding-inline: $space-3;
+    border-radius: $radius-sm;
+    color: $color-ink;
+    font-size: 0.9375rem;
+    text-decoration: none;
+
+    svg {
+      color: $color-muted;
+    }
+
+    &:hover {
+      background: $color-peach;
+    }
+
+    &--danger,
+    &--danger svg {
+      color: $color-danger;
+    }
+  }
+}
+
 .search-panel {
   position: absolute;
   top: 100%;

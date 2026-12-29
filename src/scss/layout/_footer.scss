@@ -26,39 +26,23 @@
     font-size: 1rem;
   }
 
-  // 手機版每組一列：標題在左、連結在右；每欄固定 4 個字寬，讓三列上下對齊
+  // 手機版：標題在上，連結在下方橫向排成一列
   @include mobile {
-    &__group,
-    &__links {
-      display: flex;
-      gap: $space-3;
-
-      @media (max-width: 359.98px) {
-        gap: $space-1;
-      }
+    &__title {
+      margin-bottom: $space-2;
     }
 
-    &__group {
-      margin-top: $space-3;
+    &__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $space-2 $space-4;
+      margin: 0;
       font-size: 0.875rem;
     }
 
-    &__links {
-      margin: 0;
-    }
-
-    &__title,
     li {
-      flex-shrink: 0;
-      width: 4em;
       margin: 0;
       white-space: nowrap;
-    }
-
-    &__title {
-      font-size: inherit;
-      line-height: inherit;
-      text-align-last: justify; // 兩個字的標題撐開到與四個字同寬
     }
   }
 
