@@ -15,6 +15,21 @@ export const healthNeeds = {
 export const bodySizes = ['小型', '中型', '大型']
 export const ageStages = ['幼年', '成年', '高齡']
 
+// 輸入體重（公斤）或年齡（歲）換算成上述選項；未填或無效時回傳空字串（不限）
+const isValid = (value) => typeof value === 'number' && value >= 0
+
+export const sizeFromWeight = (kg) => {
+  if (!isValid(kg) || kg === 0) return ''
+  if (kg <= 10) return '小型'
+  return kg < 25 ? '中型' : '大型'
+}
+
+export const stageFromAge = (years) => {
+  if (!isValid(years)) return ''
+  if (years < 1) return '幼年'
+  return years < 7 ? '成年' : '高齡'
+}
+
 // 排除成分：以主要成分名稱比對
 export const excludeOptions = {
   雞肉: ['雞肉', '雞胸肉', '雞肝', '雞湯'],

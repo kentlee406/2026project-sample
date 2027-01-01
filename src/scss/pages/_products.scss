@@ -42,6 +42,42 @@
   }
 }
 
+// 「不知道體型？」「不知道年齡階段？」展開的輸入區塊
+.filter-helper {
+  margin-top: $space-2;
+  padding: $space-4 $space-3;
+  border: 1px solid $color-tan;
+  border-radius: $radius-sm;
+  background: $color-peach;
+  font-size: 0.875rem;
+
+  &__field {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    margin-bottom: $space-3;
+    font-weight: 600;
+    white-space: nowrap;
+
+    .form-control {
+      width: 88px;
+      min-width: 0;
+      font-size: 1.125rem;
+    }
+  }
+
+  &__title {
+    margin: 0 0 $space-1;
+    font-weight: 600;
+  }
+
+  &__note {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: $color-muted;
+  }
+}
+
 .list-head {
   display: flex;
   justify-content: space-between;

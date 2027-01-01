@@ -1,7 +1,10 @@
 <script setup>
-import { computed, ref } from 'vue'
-import { ageStages, bodySizes, budgetOptions, excludeOptions, healthNeeds } from '../../data/categories'
+import { computed, ref, watch } from 'vue'
+import {
+  ageStages, bodySizes, budgetOptions, excludeOptions, healthNeeds, sizeFromWeight, stageFromAge,
+} from '../../data/categories'
 import { ageLabel } from '../../utils/format'
+import FilterHelper from './FilterHelper.vue'
 
 const props = defineProps({
   category: { type: Object, default: null }, // null 代表「全部商品」
@@ -12,6 +15,35 @@ const emit = defineEmits(['reset'])
 // 手機版預設收合，避免商品被篩選條件擠到下方
 const open = ref(false)
 const pet = computed(() => props.category?.pet)
+
+// 「不知道體型？」「不知道年齡階段？」展開的輔助輸入，輸入後自動選取對應選項
+const sizeHelperOpen = ref(false)
+const ageHelperOpen = ref(false)
+const weight = ref('')
+const years = ref('')
+
+function setWeight(value) {
+  weight.value = value
+  props.filters.size = sizeFromWeight(value)
+}
+
+function setYears(value) {
+  years.value = value
+  props.filters.age = stageFromAge(value)
+}
+
+// 改為手動選取或清除條件時，清空與選項不符的輸入值
+watch(() => props.filters.size, (size) => {
+  if (size !== sizeFromWeight(weight.value)) weight.value = ''
+})
+watch(() => props.filters.age, (age) => {
+  if (age !== stageFromAge(years.value)) years.value = ''
+})
+
+watch(() => props.category?.key, () => {
+  sizeHelperOpen.value = false
+  ageHelperOpen.value = false
+})
 
 function toggle(list, value) {
   const index = list.indexOf(value)
@@ -52,18 +84,30 @@ function toggle(list, value) {
 
     <template v-else>
       <fieldset v-if="pet === 'dog'">
-        <legend>體型 <RouterLink to="/guide/3">不知道體型？</RouterLink></legend>
+        <legend>
+          體型
+          <button type="button" class="link-btn" :aria-expanded="sizeHelperOpen" @click="sizeHelperOpen = !sizeHelperOpen">不知道體型？</button>
+        </legend>
         <button type="button" class="chip" :class="{ 'is-active': !filters.size }" @click="filters.size = ''">不限</button>
         <button v-for="size in bodySizes" :key="size" type="button" class="chip"
           :class="{ 'is-active': filters.size === size }" @click="filters.size = size">{{ size }}犬</button>
-        <p class="filter-panel__hint">小型 10kg 以下・中型 10～25kg・大型 25kg 以上</p>
+        <FilterHelper v-if="sizeHelperOpen" :model-value="weight" label="毛孩體重" unit="公斤" title="輸入體重，幫你判斷體型"
+          :result="weight !== '' && filters.size ? `${filters.size}犬` : ''" @update:model-value="setWeight">
+          還在長大的幼犬，請填「預估成犬體重」。不確定的話，可以參考父母犬的體重，或問問獸醫。
+        </FilterHelper>
       </fieldset>
       <fieldset>
-        <legend>年齡</legend>
+        <legend>
+          年齡
+          <button type="button" class="link-btn" :aria-expanded="ageHelperOpen" @click="ageHelperOpen = !ageHelperOpen">不知道年齡階段？</button>
+        </legend>
         <button type="button" class="chip" :class="{ 'is-active': !filters.age }" @click="filters.age = ''">不限</button>
         <button v-for="age in ageStages" :key="age" type="button" class="chip"
           :class="{ 'is-active': filters.age === age }" @click="filters.age = age">{{ ageLabel(age, pet) }}</button>
-        <p class="filter-panel__hint">1 歲以下為幼年・1～7 歲為成年・7 歲以上為高齡</p>
+        <FilterHelper v-if="ageHelperOpen" :model-value="years" label="毛孩年齡" unit="歲" title="輸入年齡，幫你判斷年齡階段"
+          :result="years !== '' && filters.age ? ageLabel(filters.age, pet) : ''" @update:model-value="setYears">
+          領養時不知道確切年齡？可以看獸醫病歷上的推估年齡。<template v-if="pet === 'dog'">大型犬老得比較快，5～6 歲就可以開始留意高齡犬配方。</template>
+        </FilterHelper>
       </fieldset>
       <fieldset>
         <legend>健康需求（可複選）</legend>

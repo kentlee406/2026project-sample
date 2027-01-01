@@ -88,6 +88,7 @@ src/
 | ------------- | ------------------------------- | ---------------------- |
 | `ProductCard` | `product`、`bestLabel`          | 首頁、列表、詳情、收藏 |
 | `FilterPanel` | `category`、`filters`；`@reset` | 商品列表               |
+| `FilterHelper` | `v-model`、`label`、`unit`、`title`、`result`；預設 slot | `FilterPanel`（輸入體重／年齡判斷選項） |
 | `ArticleCard` | `article`                       | 首頁、選購指南         |
 
 ### 狀態（stores）
